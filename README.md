@@ -81,6 +81,10 @@ npm run start
 npm run test
 ```
 
+## Hosted in Vercel
+
+https://cd-jamstack-test.vercel.app/
+
 ## Notes
 
 - This app uses authenticated GitHub API calls through `GITHUB_TOKEN` only.

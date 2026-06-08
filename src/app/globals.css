@@ -1,0 +1,278 @@
+:root {
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --text: #1f2328;
+  --muted: #57606a;
+  --border: #d0d7de;
+  --primary: #0969da;
+  --primary-strong: #0550ae;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", "Noto Sans", "Apple SD Gothic Neo", sans-serif;
+  background: radial-gradient(circle at 20% 20%, #ffffff, var(--bg) 45%);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+}
+
+.page-wrapper {
+  min-height: 100vh;
+  padding: 2rem 1rem 4rem;
+}
+
+.content-shell {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.hero {
+  margin-bottom: 1.5rem;
+}
+
+.hero-kicker {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.hero h1 {
+  margin: 0.4rem 0;
+  font-size: clamp(1.8rem, 3vw, 2.3rem);
+}
+
+.hero-description {
+  margin: 0;
+  color: var(--muted);
+}
+
+.pagination-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.85rem;
+  margin-top: 1rem;
+}
+
+.pagination-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 0.7rem;
+}
+
+.control-button {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+}
+
+.control-button:hover:not(:disabled),
+.control-button:focus-visible:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary-strong);
+}
+
+.control-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.page-indicator {
+  color: var(--muted);
+  font-weight: 600;
+  margin: 0;
+}
+
+.page-number-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  justify-content: center;
+}
+
+.page-number-nav.old-school {
+  border-top: 1px solid var(--border);
+  padding-top: 0.7rem;
+}
+
+.page-range-label {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-right: 0.3rem;
+}
+
+.page-number-button {
+  min-width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.page-number-button:hover:not(:disabled),
+.page-number-button:focus-visible:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary-strong);
+}
+
+.page-number-button.is-active {
+  border-color: var(--primary);
+  background: #ddf4ff;
+  color: var(--primary-strong);
+}
+
+.page-number-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.status-text {
+  margin: 0 0 1.2rem;
+  color: var(--muted);
+}
+
+.summary-text {
+  font-size: 0.92rem;
+}
+
+.repo-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.repo-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.repo-name {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.repo-name a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.repo-name a:hover,
+.repo-name a:focus-visible {
+  text-decoration: underline;
+}
+
+.repo-description {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.repo-meta {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 0.9rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.empty-state {
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  color: var(--muted);
+  background: var(--surface);
+}
+
+.error-state {
+  border: 1px solid #cf222e;
+  border-radius: 8px;
+  padding: 1rem;
+  color: #9a171f;
+  background: #ffebe9;
+}
+
+.error-hint {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+}
+
+.retry-button {
+  margin-top: 0.75rem;
+  border: 1px solid #cf222e;
+  border-radius: 6px;
+  background: #fff;
+  color: #9a171f;
+  font-weight: 600;
+  padding: 0.45rem 0.8rem;
+  cursor: pointer;
+}
+
+.retry-button:hover,
+.retry-button:focus-visible {
+  background: #ffe0db;
+}
+
+.skeleton {
+  border: 1px solid #e5e7eb;
+  background: linear-gradient(100deg, #f7f7f8 20%, #eceef1 50%, #f7f7f8 80%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite linear;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-wrapper {
+    padding: 1.2rem 0.8rem 3rem;
+  }
+
+  .pagination-toolbar {
+    justify-content: center;
+  }
+
+  .repo-grid {
+    grid-template-columns: 1fr;
+  }
+}

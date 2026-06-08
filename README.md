@@ -1,22 +1,87 @@
 # Jamstack Test: GitHub Repository Listing
 
-## Objective
-Spend no more than 2 hours to create a simple application using a React framework (e.g. Next.js, Gatsby etc) that fetches and displays GitHub repositories. Implement simple pagination to manage and display the data efficiently.
+Next.js + TypeScript implementation for fetching and displaying GitHub repositories with pagination.
 
-### Core Requirements
-- **Fetch Data:** Utilize the GitHub API to fetch and display at least 30 repositories, showing 10 results at a time. Use the following endpoint: `https://api.github.com/orgs/github/repos?sort=name&per_page=10&page=1`.
-- **Pagination:** Implement "Next" and "Previous" buttons or automatically load the next set of items as you scroll.
-- **UI Styling:** Style the list to resemble the appearance of GitHub's pinned items or the repository list on their org overview page (https://github.com/github). Omit complex elements like graphs and precise icons for simplicity.
+## Stack
 
-### Considerations
-- **Accessibility:** Ensure the application is accessible by considering semantic HTML, ARIA roles, and keyboard navigation.
-- **Error Handling:** Implement basic error handling to manage and communicate issues gracefully.
-- **Styling:** You may use custom CSS or any compatible library for responsive design.
+- Next.js (App Router)
+- React
+- TypeScript
+- CSS (custom styles)
 
-### Submission Instructions
-- Provide clear instructions for setting up and running the project.
-- Email tech-tests@catchdesign.co.nz with:
-  - A link to your repo OR
-  - A zip file of your project including git config/metadata
+## Features
 
-Aim to focus on functionality, code clarity, and user experience within the allocated time frame.
+- Fetches repositories from GitHub org API with `per_page=10` and `page` query.
+- Shows 10 repositories per page.
+- Uses classic pagination controls:
+  - `First`, `Prev`, numbered pages, `Next`, `Last`
+  - page numbers shown in groups of 10 (for example 1-10, 11-20)
+- Handles loading, empty, and error states.
+- Displays summary text above the repository list and pagination below the list.
+- Includes basic accessibility support:
+  - semantic sections and headings
+  - `aria-live` status updates
+  - keyboard-usable controls and links
+- Responsive card layout styled to resemble GitHub repository cards.
+- Formats updated dates in New Zealand style: `dd/mm/yyyy`.
+
+## Implementation Decisions
+
+- **Pagination UX:** A classic pagination pattern is used for familiarity and faster navigation in review contexts.
+- **Infinite Scroll:** Not implemented because the prompt requires simple pagination, and explicit page navigation is usually easier to evaluate in interviews.
+- **Unit Tests:**
+  - pagination state transitions
+  - GitHub API error handling
+  - loading and empty state rendering
+
+## API Endpoint
+
+`https://api.github.com/orgs/github/repos?sort=name&per_page=10&page=1`
+
+## Run Locally
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Copy `.env.example` to `.env.local` and set your GitHub personal access token (required):
+
+```bash
+cp .env.example .env.local
+```
+
+Then edit `.env.local`:
+
+```bash
+GITHUB_TOKEN=your_personal_access_token
+```
+
+3. Start dev server:
+
+```bash
+npm run dev
+```
+
+4. Open:
+
+`http://localhost:3000`
+
+## Build for Production
+
+```bash
+npm run build
+npm run start
+```
+
+## Run Tests
+
+```bash
+npm run test
+```
+
+## Notes
+
+- This app uses authenticated GitHub API calls through `GITHUB_TOKEN` only.
+- If the token is missing or invalid, the repositories endpoint returns an error.
